@@ -8,12 +8,12 @@
       work: 'View my work', touch: 'Get in touch', aboutE: 'About me', interests: 'Interests', skillsE: 'What I do', portE: 'Selected work', blogE: 'Writing', langE: 'Languages I speak', contE: "Let's talk",
       all: 'All', noProj: 'Projects will appear here soon.', noPost: 'Articles will appear here soon.', visit: 'Visit', watch: 'Watch video', read: 'Read article',
       name: 'Your name', email: 'Your email', msg: 'Message', send: 'Send message', sending: 'Sending...', sent: 'Thank you. Your message was sent.', fail: 'Could not send. Please check the fields and try again.',
-      wa: 'WhatsApp', mail: 'Email', cdesc: 'Send me a message and I will reply as soon as I can.', theme: 'Theme', rights: 'All rights reserved.', other: 'Other' },
+      wa: 'WhatsApp', mail: 'Email', loc: 'Location', cdesc: 'Send me a message and I will reply as soon as I can.', theme: 'Theme', rights: 'All rights reserved.', other: 'Other' },
     ar: { home: 'الرئيسية', about: 'من أنا', skills: 'المهارات', portfolio: 'أعمالي', blog: 'المدونة', languages: 'اللغات', contact: 'تواصل معي',
       work: 'استعرض أعمالي', touch: 'تواصل معي', aboutE: 'من أنا', interests: 'اهتماماتي', skillsE: 'ماذا أفعل', portE: 'أعمال مختارة', blogE: 'مقالات', langE: 'اللغات التي أتحدثها', contE: 'يسعدني تواصلك',
       all: 'الكل', noProj: 'ستظهر المشروعات هنا قريباً.', noPost: 'ستظهر المقالات هنا قريباً.', visit: 'زيارة', watch: 'شاهد الفيديو', read: 'اقرأ المقال',
       name: 'اسمك', email: 'بريدك الإلكتروني', msg: 'رسالتك', send: 'إرسال الرسالة', sending: 'جاري الإرسال...', sent: 'شكراً لك. تم إرسال رسالتك.', fail: 'تعذر الإرسال. راجع الحقول وحاول مرة أخرى.',
-      wa: 'واتساب', mail: 'البريد الإلكتروني', cdesc: 'أرسل لي رسالة وسأرد عليك في أقرب وقت.', theme: 'المظهر', rights: 'جميع الحقوق محفوظة.', other: 'أخرى' },
+      wa: 'واتساب', mail: 'البريد الإلكتروني', loc: 'الموقع', cdesc: 'أرسل لي رسالة وسأرد عليك في أقرب وقت.', theme: 'المظهر', rights: 'جميع الحقوق محفوظة.', other: 'أخرى' },
   };
   var t = function (k) { return T[lang][k]; };
   var pick = function (o, k) { return o[k + '_' + lang] || o[k + '_' + (lang === 'ar' ? 'en' : 'ar')] || ''; };
@@ -66,6 +66,7 @@
     if (p.whatsapp) cl += '<a class="clink" href="https://wa.me/' + esc(p.whatsapp) + '" target="_blank" rel="noopener noreferrer"><span><small>' + t('wa') + '</small><b>+' + esc(p.whatsapp) + '</b></span></a>';
     if (p.email) cl += '<a class="clink" href="mailto:' + esc(p.email) + '"><span><small>' + t('mail') + '</small><b>' + esc(p.email) + '</b></span></a>';
     (p.socials || []).forEach(function (s) { cl += '<a class="clink" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer"><span><b>' + esc(s.label) + '</b></span></a>'; });
+    var loc = pick(p, 'location'); if (loc) cl += '<div class="clink" style="cursor:default"><span><small>' + t('loc') + '</small><b>' + esc(loc) + '</b></span></div>';
     html += '<section id="contact"><div class="wrap">' + head('06', t('contact'), t('contact')) + '<p class="big-cta reveal">' + (lang === 'ar' ? 'لنصنع شيئاً <em>مميزاً</em> معاً.' : "Let's build something <em>worth</em> saying.") + '</p><div class="cgrid"><div class="clinks reveal"><p style="color:var(--mute);margin:0 0 14px">' + t('cdesc') + '</p>' + cl + '</div>' +
       '<form class="cf reveal" id="cf" novalidate><label>' + t('name') + '<input name="name" required maxlength="120" autocomplete="name"></label><label>' + t('email') + '<input name="email" type="email" required maxlength="200" autocomplete="email"></label><label>' + t('msg') + '<textarea name="message" required maxlength="5000"></textarea></label><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><div><button class="btn primary" type="submit">' + t('send') + '</button></div><div class="note" id="note" role="status"></div></form></div></div></section>';
     $('#app').innerHTML = html;
